@@ -34,4 +34,30 @@ routeur.get('/travaux', async (req, res) => {
   }
 });
 
+
+// GET /api/travaux/:id
+routeur.get('/travaux/:id', async (req, res) => {
+  try {
+    const [travaux] = await bd.execute(
+      'SELECT id, cours_id, titre, description, type, disponible, remise, ouvert FROM travaux WHERE id = ?',
+      [req.params.id]
+    );
+
+    if (travaux.length === 0) {
+      return res.status(404).json({ erreurs: ['Travail non trouvé.'] });  
+    }
+
+    const travail = travaux[0];
+    //Récupérer les créneaux associés au travail
+    const [creneaux] = await bd.execute(
+      'SELECT id, debut, fin FROM creneaux WHERE travail_id = ? ORDER BY debut',
+      [travail.id]
+    );
+    res.json({ ...travail, ouvert: Boolean(travail.ouvert), creneaux });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ erreurs: ['Erreur interne du serveur.'] });
+  }
+});
+
 export default routeur;
