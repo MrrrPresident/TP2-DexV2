@@ -77,7 +77,7 @@ routeur.get('/travaux/:id/disponibilites', async (req, res) => {
 
     //Récupérer les disponibilités associées au travail
     const [dispos] = await bd.execute(
-      'SELECT creneau_id, nom FROM disponibilites WHERE travail_id = ? ORDER BY nom',
+      'SELECT creneau_id, nom, matricule FROM disponibilites WHERE travail_id = ? ORDER BY nom',
       [req.params.id]
     );
 
@@ -88,7 +88,8 @@ routeur.get('/travaux/:id/disponibilites', async (req, res) => {
         debut: creneau.debut,
         fin: creneau.fin,
         nombre: disponibilitesPourCreneau.length,
-        noms: disponibilitesPourCreneau.map((dispo) => dispo.nom)
+        noms: disponibilitesPourCreneau.map((dispo) => dispo.nom),
+        choisi: disponibilitesPourCreneau.some((dispo) => dispo.matricule === req.query.matricule)
       };
     });
 
