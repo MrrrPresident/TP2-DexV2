@@ -31,8 +31,9 @@ export function obtenirTravail(id) {
     return requete(`/travaux/${encodeURIComponent(id)}`);
 }
 
-export function obtenirDisponibilites(id) {
-    return requete(`/travaux/${encodeURIComponent(id)}/disponibilites`);
+export function obtenirDisponibilites(id, matricule) {
+  const filtre = matricule ? `?matricule=${encodeURIComponent(matricule)}` : '';
+  return requete(`/travaux/${encodeURIComponent(id)}/disponibilites${filtre}`);
 }
 
 export function enregistrerDisponibilites(id, matricule, nom, creneaux) {
