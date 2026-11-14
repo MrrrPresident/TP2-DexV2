@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import routesPubliques from './routes/public.js';
+import routesConnexion from './routes/connexion.js';
 
 const app = express();
 const PORT = 3000;
@@ -18,12 +19,12 @@ app.use((req, res, next) => {
             return res.status(400).json({ erreurs: ['Le corps de la requête n’est pas du JSON valide.'] });
         }
     }
-    // Express 5 laisse req.body à undefined quand il n'y a pas de corps JSON.
     if (req.body === undefined) req.body = {};
     next();
 });
 
 app.use('/api', routesPubliques);
+app.use('/api', routesConnexion);
 
 //Aucune route ne correspond.
 app.use((req, res) => {
