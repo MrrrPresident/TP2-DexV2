@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import routesPubliques from './routes/public.js';
 import routesConnexion from './routes/connexion.js';
+import routesAdmin from './routes/admin.js';
 
 const app = express();
 const PORT = 3000;
@@ -25,6 +26,7 @@ app.use((req, res, next) => {
 
 app.use('/api', routesPubliques);
 app.use('/api', routesConnexion);
+app.use('/api', routesAdmin);
 
 //Aucune route ne correspond.
 app.use((req, res) => {
