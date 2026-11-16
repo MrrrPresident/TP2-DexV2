@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 
-const DUREE_JETON = 2 * 60 * 60 * 1000; // 2 heures, en millisecondes
+const DUREE_JETON = 2 * 60 * 60 * 1000; //2 heures, en millisecondes
 const jetons = new Map();
 
 export function creerJeton(utilisateurId) {

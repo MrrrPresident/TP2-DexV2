@@ -3,7 +3,7 @@ import { API_URL } from './config.js';
 //Appelle l'API et renvoie le JSON, ou lance { statut, erreurs } en cas d'échec.
 async function requete(chemin, options = {}) {
     if (options.body) {
-        options.headers = { 'Content-Type': 'application/json', ...options.headers }; // Ajoute l'entête JSON si on envoie un body
+        options.headers = { 'Content-Type': 'application/json', ...options.headers };// Ajoute l'entête JSON si on envoie un body
     }
 
     let reponse;

@@ -4,7 +4,7 @@ import { exigerJeton } from '../auth.js';
 
 const routeur = Router();
 
-//Convertit "AAAA-MM-JJ" (ou "AAAA-MM-JJ HH:MM[:SS]" si avecHeure) en Date ; null si invalide.
+//Convertit "AAAA-MM-JJ" (ou "AAAA-MM-JJ HH:MM[:SS]" si avecHeure) en Date et retourne null si invalide.
 function enDate(valeur, avecHeure) {
   const motif = avecHeure ? /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?$/ : /^\d{4}-\d{2}-\d{2}$/;
   if (typeof valeur !== 'string' || !motif.test(valeur)) return null;
@@ -57,7 +57,7 @@ routeur.get('/admin/travaux', exigerJeton, async (req, res) => {
   }
 });
 
-//PUT /api/travaux/web2-tp1   corps : { titre, description, type, disponible, remise, ouvert }
+//PUT /api/travaux/web2-tp1  corps: { titre, description, type, disponible, remise, ouvert }
 routeur.put('/travaux/:id', exigerJeton, async (req, res) => {
   try {
     const probleme = await verifierTravail(req.params.id, req.utilisateurId);
@@ -107,7 +107,7 @@ routeur.put('/travaux/:id', exigerJeton, async (req, res) => {
   }
 });
 
-//POST /api/travaux/web2-tp1/creneaux   corps : { debut, fin }
+//POST /api/travaux/web2-tp1/creneaux  corps: { debut, fin }
 routeur.post('/travaux/:id/creneaux', exigerJeton, async (req, res) => {
   try {
     const probleme = await verifierTravail(req.params.id, req.utilisateurId);
@@ -151,7 +151,7 @@ routeur.post('/travaux/:id/creneaux', exigerJeton, async (req, res) => {
   }
 });
 
-//PUT /api/creneaux/web2-tp1-01   corps : { debut, fin }
+//PUT /api/creneaux/web2-tp1-01  corps: { debut, fin }
 routeur.put('/creneaux/:id', exigerJeton, async (req, res) => {
   try {
     const probleme = await verifierCreneau(req.params.id, req.utilisateurId);

@@ -7,11 +7,10 @@ import routesAdmin from './routes/admin.js';
 const app = express();
 const PORT = 3000;
 
-//Le site (localhost:80) et l'API (localhost:3000) sont deux origines différentes : CORS est nécessaire.
+//Le site (localhost:80) et l'API (localhost:3000) sont deux origines différentes: CORS est nécessaire.
 app.use(cors());
 
-//Corps JSON lu en texte, puis converti ici pour attraper un JSON invalide avec try/catch.
-app.use(express.text({ type: 'application/json' }));
+app.use(express.json());
 app.use((req, res, next) => {
     if (typeof req.body === 'string') {
         try {

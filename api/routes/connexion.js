@@ -5,7 +5,7 @@ import { creerJeton, supprimerJeton, exigerJeton } from '../auth.js';
 
 const routeur = Router();
 
-//POST /api/connexion  corps : { identifiant, motDePasse }
+//POST /api/connexion  corps: { identifiant, motDePasse }
 routeur.post('/connexion', async (req, res) => {
   try {
     const { identifiant, motDePasse } = req.body;
@@ -31,7 +31,7 @@ routeur.post('/connexion', async (req, res) => {
   }
 });
 
-//POST /api/deconnexion  en-tête : Authorization: Bearer <jeton>
+//POST /api/deconnexion  en-tête: Authorization: Bearer <jeton>
 routeur.post('/deconnexion', exigerJeton, (req, res) => {
   supprimerJeton(req.jeton);
   res.status(204).end();
