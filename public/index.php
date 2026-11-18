@@ -22,6 +22,5 @@
         </li>
     </ul>
 </div>
-</main>
 <script type="module" src="js/accueil.js"></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

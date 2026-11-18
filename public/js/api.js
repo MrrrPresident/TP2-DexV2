@@ -3,7 +3,11 @@ import { API_URL } from './config.js';
 //Appelle l'API et renvoie le JSON, ou lance { statut, erreurs } en cas d'échec.
 async function requete(chemin, options = {}) {
     if (options.body) {
-        options.headers = { 'Content-Type': 'application/json', ...options.headers };// Ajoute l'entête JSON si on envoie un body
+        options.headers = { 'Content-Type': 'application/json', ...options.headers };//Ajoute l'entête JSON si on envoie un body
+    }
+    const jeton = sessionStorage.getItem('jeton');
+    if (jeton) {
+        options.headers = { ...options.headers, Authorization: `Bearer ${jeton}` };//Ajoute le jeton si le prof est connecté
     }
 
     let reponse;
@@ -32,8 +36,8 @@ export function obtenirTravail(id) {
 }
 
 export function obtenirDisponibilites(id, matricule) {
-  const filtre = matricule ? `?matricule=${encodeURIComponent(matricule)}` : '';
-  return requete(`/travaux/${encodeURIComponent(id)}/disponibilites${filtre}`);
+    const filtre = matricule ? `?matricule=${encodeURIComponent(matricule)}` : '';
+    return requete(`/travaux/${encodeURIComponent(id)}/disponibilites${filtre}`);
 }
 
 export function enregistrerDisponibilites(id, matricule, nom, creneaux) {
@@ -41,4 +45,44 @@ export function enregistrerDisponibilites(id, matricule, nom, creneaux) {
         method: 'PUT',
         body: JSON.stringify({ nom, creneaux }),
     });
+}
+
+export function connexion(identifiant, motDePasse) {
+    return requete('/connexion', {
+        method: 'POST',
+        body: JSON.stringify({ identifiant, motDePasse }),
+    });
+}
+
+export function deconnexion() {
+    return requete('/deconnexion', { method: 'POST' });
+}
+
+export function obtenirTravauxAdmin() {
+    return requete('/admin/travaux');
+}
+
+export function modifierTravail(id, travail) {
+    return requete(`/travaux/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(travail),
+    });
+}
+
+export function ajouterCreneau(travailId, debut, fin) {
+    return requete(`/travaux/${encodeURIComponent(travailId)}/creneaux`, {
+        method: 'POST',
+        body: JSON.stringify({ debut, fin }),
+    });
+}
+
+export function modifierCreneau(id, debut, fin) {
+    return requete(`/creneaux/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify({ debut, fin }),
+    });
+}
+
+export function supprimerCreneau(id) {
+    return requete(`/creneaux/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
